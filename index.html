@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A personal portfolio showcasing selected work, skills, and ways to get in touch.">
+  <title>Alex Morgan — Designer &amp; Developer</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #10110f;
+      --surface: #181a17;
+      --text: #f0f0e9;
+      --muted: #a1a49b;
+      --accent: #c4f06b;
+      --line: #30332d;
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+
+    header {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+    .brand { font-size: 15px; font-weight: 750; letter-spacing: -.04em; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 34px; color: var(--muted); font-size: 13px; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-contact {
+      color: var(--text) !important;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 16px;
+    }
+    .nav-contact:hover { border-color: var(--accent); }
+
+    .hero {
+      min-height: 610px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 56px;
+      padding-block: 90px;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px #c4f06b80;
+    }
+    h1 {
+      max-width: 680px;
+      margin: 25px 0 20px;
+      font-size: clamp(52px, 7.5vw, 94px);
+      line-height: .99;
+      letter-spacing: -.075em;
+    }
+    h1 span { color: var(--accent); }
+    .hero-copy { max-width: 475px; color: var(--muted); font-size: 16px; }
+    .hero-actions { display: flex; align-items: center; gap: 24px; margin-top: 32px; font-size: 13px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 18px;
+      border-radius: 5px;
+      background: var(--accent);
+      color: #14170e;
+      font-weight: 750;
+    }
+    .button:hover { background: #d3fb82; }
+    .text-link { color: var(--muted); }
+    .text-link:hover { color: var(--text); }
+
+    .portrait-card {
+      position: relative;
+      min-height: 370px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background:
+        radial-gradient(ellipse at 50% 40%, #39432c 0, transparent 53%),
+        linear-gradient(145deg, #22261d, #151713 68%);
+    }
+    .portrait-card::before, .portrait-card::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border: 1px solid #c4f06b22;
+      border-radius: 50%;
+    }
+    .portrait-card::after { width: 340px; height: 340px; }
+    .portrait {
+      position: relative;
+      z-index: 1;
+      width: 190px;
+      height: 250px;
+      display: grid;
+      place-items: center;
+      border-radius: 100px 100px 15px 15px;
+      background: linear-gradient(155deg, #d6d7c8, #737969);
+      color: #1d2118;
+      font-size: 64px;
+      font-weight: 800;
+      letter-spacing: -.08em;
+    }
+    .portrait-label {
+      position: absolute;
+      right: 18px;
+      bottom: 17px;
+      z-index: 2;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .section { padding-block: 92px; border-top: 1px solid var(--line); }
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 35px;
+    }
+    .section-kicker { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    h2 { margin: 9px 0 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spacing: -.055em; }
+    .section-note { max-width: 320px; margin: 0; color: var(--muted); font-size: 13px; }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+    .about-grid p { margin: 0; color: var(--muted); font-size: 15px; }
+    .about-grid p + p { margin-top: 18px; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .fact { border-top: 1px solid var(--line); padding-top: 15px; }
+    .fact strong { display: block; font-size: 25px; letter-spacing: -.04em; }
+    .fact span { color: var(--muted); font-size: 12px; }
+
+    .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .project {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .project:hover { transform: translateY(-4px); border-color: #68764d; }
+    .project-art {
+      height: 230px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: #1d2419;
+    }
+    .project:nth-child(2) .project-art { background: #20201d; }
+    .project:nth-child(3) .project-art { background: #1d2224; }
+    .project:nth-child(4) .project-art { background: #272019; }
+    .mock-window {
+      width: 72%;
+      min-height: 145px;
+      padding: 13px;
+      border: 1px solid #ffffff20;
+      border-radius: 7px;
+      background: #11130f;
+      box-shadow: 0 15px 50px #0006;
+      transform: rotate(-3deg);
+    }
+    .project:nth-child(2) .mock-window { transform: rotate(3deg); }
+    .mock-top { height: 7px; width: 45px; margin-bottom: 13px; border-radius: 8px; background: var(--accent); }
+    .mock-line { height: 7px; width: 78%; margin-top: 8px; border-radius: 8px; background: #777d6b; opacity: .65; }
+    .mock-line.short { width: 48%; }
+    .mock-blocks { display: flex; gap: 8px; margin-top: 16px; }
+    .mock-blocks i { height: 38px; flex: 1; border-radius: 3px; background: #343a2d; }
+    .project-info { display: flex; align-items: center; justify-content: space-between; padding: 17px 18px; }
+    .project-info h3 { margin: 0; font-size: 15px; letter-spacing: -.02em; }
+    .project-info p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+    .project-arrow { color: var(--accent); font-size: 18px; }
+
+    .skills-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill {
+      padding: 10px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #d2d4cb;
+      font-size: 12px;
+    }
+
+    .contact {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 32px;
+      padding: 52px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: radial-gradient(ellipse at 90% 50%, #303b21, transparent 55%), var(--surface);
+    }
+    .contact h2 { max-width: 550px; }
+    .contact p { color: var(--muted); font-size: 13px; }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .socials { display: flex; gap: 20px; }
+    .socials a:hover { color: var(--accent); }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      header { height: 70px; }
+      .nav-links { gap: 15px; font-size: 12px; }
+      .nav-links a:nth-child(2), .nav-links a:nth-child(3) { display: none; }
+      .hero { min-height: 0; grid-template-columns: 1fr; gap: 42px; padding-block: 75px; }
+      .portrait-card { min-height: 310px; }
+      .portrait { width: 160px; height: 210px; font-size: 54px; }
+      .section { padding-block: 68px; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-art { height: 210px; }
+      .contact { align-items: start; flex-direction: column; padding: 30px 24px; }
+    }
+    @media (max-width: 420px) {
+      .nav-links { gap: 10px; }
+      .nav-contact { padding: 8px 11px; }
+      .hero-actions { gap: 17px; }
+      footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">AM<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a class="nav-contact" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div>
+        <div class="eyebrow"><span class="status-dot"></span> Available for select projects</div>
+        <h1>Making the web feel <span>better.</span></h1>
+        <p class="hero-copy">Hey, I’m Alex — a designer and developer creating thoughtful digital experiences that are useful, memorable, and a little bit different.</p>
+        <div class="hero-actions">
+          <a class="button" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
+          <a class="text-link" href="#about">A little about me</a>
+        </div>
+      </div>
+      <div class="portrait-card" role="img" aria-label="Abstract portrait illustration with the initials AM">
+        <div class="portrait" aria-hidden="true">AM</div>
+        <span class="portrait-label">Designer / Developer</span>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><div class="section-kicker">01 / About</div><h2>Curiosity, meet craft.</h2></div>
+          <p class="section-note">Good work starts with good questions — and a willingness to keep learning.</p>
+        </div>
+        <div class="about-grid">
+          <div>
+            <p>I’m an independent creative who enjoys bringing ideas to life, from the first rough sketch to the final, polished detail. I work across design and front-end development to make products that feel as good as they function.</p>
+            <p>When I’m away from my screen, you’ll find me collecting inspiration, trying a new coffee spot, or taking the long way home.</p>
+          </div>
+          <div class="facts">
+            <div class="fact"><strong>4+</strong><span>Years making things for the web</span></div>
+            <div class="fact"><strong>20+</strong><span>Projects brought to life</span></div>
+            <div class="fact"><strong>100%</strong><span>Care in every detail</span></div>
+            <div class="fact"><strong>∞</strong><span>Ideas still in the notebook</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><div class="section-kicker">02 / Selected work</div><h2>A few things I’ve made.</h2></div>
+          <p class="section-note">A selection of recent projects, built with thoughtful details and real people in mind.</p>
+        </div>
+        <div class="project-grid">
+          <a class="project" href="#contact" aria-label="Discuss the Fieldnotes project">
+            <div class="project-art"><div class="mock-window"><div class="mock-top"></div><div class="mock-line"></div><div class="mock-line short"></div><div class="mock-blocks"><i></i><i></i><i></i></div></div></div>
+            <div class="project-info"><div><h3>Fieldnotes</h3><p>Brand identity · Web design</p></div><span class="project-arrow" aria-hidden="true">↗</span></div>
+          </a>
+          <a class="project" href="#contact" aria-label="Discuss the Forma project">
+            <div class="project-art"><div class="mock-window"><div class="mock-top"></div><div class="mock-line short"></div><div class="mock-line"></div><div class="mock-blocks"><i></i><i></i><i></i></div></div></div>
+            <div class="project-info"><div><h3>Forma</h3><p>Product design · Development</p></div><span class="project-arrow" aria-hidden="true">↗</span></div>
+          </a>
+          <a class="project" href="#contact" aria-label="Discuss the Sunday Studio project">
+            <div class="project-art"><div class="mock-window"><div class="mock-top"></div><div class="mock-line"></div><div class="mock-line short"></div><div class="mock-blocks"><i></i><i></i><i></i></div></div></div>
+            <div class="project-info"><div><h3>Sunday Studio</h3><p>Art direction · E-commerce</p></div><span class="project-arrow" aria-hidden="true">↗</span></div>
+          </a>
+          <a class="project" href="#contact" aria-label="Discuss the Common Ground project">
+            <div class="project-art"><div class="mock-window"><div class="mock-top"></div><div class="mock-line short"></div><div class="mock-line"></div><div class="mock-blocks"><i></i><i></i><i></i></div></div></div>
+            <div class="project-info"><div><h3>Common Ground</h3><p>Strategy · Web experience</p></div><span class="project-arrow" aria-hidden="true">↗</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><div class="section-kicker">03 / The toolkit</div><h2>Ideas into interfaces.</h2></div>
+          <p class="section-note">A flexible toolkit for taking a project from concept to a finished experience.</p>
+        </div>
+        <div class="skills-list">
+          <span class="skill">UI / UX Design</span><span class="skill">Visual Design</span><span class="skill">HTML &amp; CSS</span>
+          <span class="skill">JavaScript</span><span class="skill">Responsive Design</span><span class="skill">Prototyping</span>
+          <span class="skill">Design Systems</span><span class="skill">Creative Direction</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <div class="section-kicker">04 / Get in touch</div>
+            <h2>Have a good one in mind?</h2>
+            <p>I’m always happy to hear about interesting ideas and kind people.</p>
+          </div>
+          <a class="button" href="mailto:hello@example.com">hello@example.com <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year">2026</span> Alex Morgan. Made with care.</span>
+    <div class="socials">
+      <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+      <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </div>
+  </footer>
+</body>
+</html>
