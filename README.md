@@ -1,6 +1,6 @@
 # Web Test
 
-This repository contains a static website served from `index.html`.
+This repository contains a static portfolio site in `index.html` and a contact page in `contact.html`.
 
 ## Deploy with GitHub Pages
 
